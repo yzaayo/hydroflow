@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Parisienne&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <main class="app container">
+
+        <!-- ============================================================
+             1. TELA DE CADASTRO
+        ============================================================ -->
+        <section id="tela-cadastro" class="tela ativa">
+            <header>
+                <div class="logo-icone">💧</div>
+                <h1>HydroFlow</h1>
+            </header>
+
+            <div class="card-app">
+                <h2 class="titulo-passo">Crie sua conta</h2>
+                <form id="form-cadastro" class="form-estrutura">
+                    <div class="input-group">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" id="peso" placeholder="60" required>
+                    </div>
+
+                    <fieldset class="atividade">
+                        <legend>Nível de atividade física</legend>
+                        <div class="radio-cards">
+                            <label class="card-option">
+                                <input type="radio" name="atividade" value="baixo" checked>
+                                <span>Baixo ou nenhum</span>
+                            </label>
+                            <label class="card-option">
+                                <input type="radio" name="atividade" value="moderado">
+                                <span>Nível moderado</span>
+                            </label>
+                            <label class="card-option">
+                                <input type="radio" name="atividade" value="alto">
+                                <span>Alto desempenho</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="horarios-section">
+                        <legend>Notificações (Lembretes)</legend>
+                        <div class="radio-cards">
+                            <label class="card-option">
+                                <input type="radio" name="horario" value="1" checked>
+                                <span>A cada 1 hora</span>
+                            </label>
+                            <label class="card-option">
+                                <input type="radio" name="horario" value="2">
+                                <span>A cada 2 horas</span>
+                            </label>
+                            <label class="card-option">
+                                <input type="radio" name="horario" value="3">
+                                <span>A cada 3 horas</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button type="button" class="btn-submit" onclick="calcularMetaEAvancar()">Continuar →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             2. TELA DE RESULTADO DA META
+        ============================================================ -->
+        <section id="tela-resultado" class="tela">
+            <header>
+                <div class="logo-icone">💧</div>
+                <h1>Sua Meta</h1>
+            </header>
+            
+            <div class="card-app resultado-container">
+                <h2>Pronto, <span id="resultado-nome">Usuário</span>!</h2>
+                <p>Com base no seu peso e atividade, sua meta diária ideal de hidratação é:</p>
+                
+                <div class="meta-calculada-box">
+                    <span id="meta-calculada-valor">0</span> <small>ml</small>
+                </div>
+
+                <p id="aviso-notificacao" class="aviso-notificacao"></p>
+                
+                <button type="button" class="btn-submit" onclick="iniciarAplicativo()">Começar Jornada!</button>
+            </div>
+        </section>
+            
+        <!-- ============================================================
+             3. TELA HOME
+        ============================================================ -->
+        <section id="tela-home" class="tela">
+            <header class="topo-app">
+                <div class="topo-linha">
+                    <h1>HydroFlow</h1>
+                    <!-- ÍCONE DE NOTIFICAÇÕES -->
+                    <button class="btn-notif" id="btn-notif" onclick="abrirPainelNotif()" aria-label="Configurar notificações">
+                        <span class="notif-icone">🔔</span>
+                        <span class="notif-badge" id="notif-badge"></span>
+                    </button>
+                </div>
+                <span id="data-atual"></span>
+                <h4>Olá, é hora de se hidratar!</h4>
+            </header>
+
+            <div class="conteiner-gota">
+                <div class="borda-gota">
+                    <div class="preenchimento" id="gota-agua"></div>
+                </div>
+                <span class="porcentagem" id="porcentagem-texto">0%</span>
+                <div class="info-meta">
+                    <h2>Meta <span id="meta-valor">2000</span>ml</h2>
+                    <p>Você já bebeu <span id="consumo-total">0</span>ml</p>
+                    <div id="mensagem-limite" class="alerta-limite no-display">🎉 Limite atingido por hoje! Excelente!</div>
+                </div>
+            </div>
+
+            <div class="botoes-agua">
+                <h4>Adicionar água:</h4>
+                <div class="grade-botoes">
+                    <button type="button" id="btn-copo-p" class="btn-agua" onclick="adicionarAgua(200)">Copo Pequeno <span>(200ml)</span></button>
+                    <button type="button" id="btn-copo-m" class="btn-agua" onclick="adicionarAgua(350)">Copo Médio <span>(350ml)</span></button>
+                    <button type="button" id="btn-garrafa" class="btn-agua" onclick="adicionarAgua(500)">Garrafa <span>(500ml)</span></button>
+                </div>
+            </div>
+
+            <section class="quantidade-personalizada">
+                <h3>Outra quantidade (ml):</h3>
+                <div class="input-personalizado-grupo">
+                    <input type="number" id="input-qtd-customizada" placeholder="Ex: 150" min="1">
+                    <button type="button" id="btn-adicionar-customizado" onclick="adicionarAguaCustomizada()">Adicionar</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================
+             4. TELA GRÁFICOS (EVOLUÇÃO)
+        ============================================================ -->
+        <section id="tela-evolucao" class="tela">
+            <header>
+                <h1>HydroFlow</h1>
+                <h3>Evolução Semanal</h3>
+            </header>
+            
+            <div class="card-app">
+                <p>Total bebido essa semana: <span id="total-semana">0</span>L</p>
+                <div class="grafico-semana">
+                    <div class="barra-dia"><div id="barra-seg" class="progresso-barra" style="height:0%"></div><span>Seg</span></div>
+                    <div class="barra-dia"><div id="barra-ter" class="progresso-barra" style="height:0%"></div><span>Ter</span></div>
+                    <div class="barra-dia"><div id="barra-qua" class="progresso-barra" style="height:0%"></div><span>Qua</span></div>
+                    <div class="barra-dia"><div id="barra-qui" class="progresso-barra" style="height:0%"></div><span>Qui</span></div>
+                    <div class="barra-dia"><div id="barra-sex" class="progresso-barra" style="height:0%"></div><span>Sex</span></div>
+                    <div class="barra-dia"><div id="barra-sab" class="progresso-barra" style="height:0%"></div><span>Sáb</span></div>
+                    <div class="barra-dia"><div id="barra-dom" class="progresso-barra" style="height:0%"></div><span>Dom</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             5. TELA PERFIL
+        ============================================================ -->
+        <section id="tela-perfil" class="tela">
+            <header>
+                <h1>HydroFlow</h1>
+                <h3>Perfil do Usuário</h3>
+            </header>
+            
+            <div class="card-app">
+                <form id="form-perfil" class="form-estrutura">
+                    <div class="input-group">
+                        <label for="input-perfil-nome">Nome</label>
+                        <input type="text" id="input-perfil-nome" value="">
+                    </div>
+                    <div class="input-group">
+                        <label for="input-perfil-peso">Peso (kg)</label>
+                        <input type="number" id="input-perfil-peso" value="">
+                    </div>
+                    <div class="input-group">
+                        <label for="input-perfil-atividade">Nível de Atividade</label>
+                        <select id="input-perfil-atividade">
+                            <option value="baixo">Baixo ou nenhum</option>
+                            <option value="moderado">Nível moderado</option>
+                            <option value="alto">Alto desempenho</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-submit" onclick="salvarPerfil()">Salvar Alterações</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAINEL DE NOTIFICAÇÕES (DRAWER)
+        ============================================================ -->
+        <div id="overlay-notif" class="overlay-notif" onclick="fecharPainelNotif()"></div>
+
+        <div id="painel-notif" class="painel-notif">
+            <div class="painel-notif-header">
+                <h2>🔔 Lembretes</h2>
+                <button class="btn-fechar-painel" onclick="fecharPainelNotif()" aria-label="Fechar">✕</button>
+            </div>
+
+            <!-- Status atual -->
+            <div class="notif-status-card" id="notif-status-card">
+                <div class="notif-status-dot" id="notif-status-dot"></div>
+                <div>
+                    <strong id="notif-status-titulo">Notificações desativadas</strong>
+                    <p id="notif-status-desc">Ative para receber lembretes de hidratação</p>
+                </div>
+            </div>
+
+            <!-- Toggle ativar/desativar -->
+            <div class="notif-toggle-row">
+                <span class="notif-toggle-label">Ativar lembretes</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-notif" onchange="alternarNotificacoes()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <!-- Configurações (aparecem quando ativo) -->
+            <div id="notif-config" class="notif-config no-display">
+                <div class="notif-divider"></div>
+
+                <div class="notif-field">
+                    <label class="notif-field-label">Intervalo entre lembretes</label>
+                    <div class="radio-cards notif-radio">
+                        <label class="card-option">
+                            <input type="radio" name="notif-intervalo" value="1" checked>
+                            <span>1 hora</span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="notif-intervalo" value="2">
+                            <span>2 horas</span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="notif-intervalo" value="3">
+                            <span>3 horas</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="notif-horarios-row">
+                    <div class="notif-field">
+                        <label class="notif-field-label">Das</label>
+                        <input type="time" id="notif-inicio" value="07:00" class="notif-time-input">
+                    </div>
+                    <div class="notif-field">
+                        <label class="notif-field-label">Até</label>
+                        <input type="time" id="notif-fim" value="22:00" class="notif-time-input">
+                    </div>
+                </div>
+
+                <button class="btn-submit btn-salvar-notif" onclick="salvarConfigNotif()">
+                    Salvar configurações
+                </button>
+
+                <!-- Prévia da próxima notificação -->
+                <div class="proxima-notif" id="proxima-notif-box">
+                    <span class="proxima-notif-label">Próximo lembrete</span>
+                    <span class="proxima-notif-hora" id="proxima-notif-hora">—</span>
+                </div>
+
+                <!-- Botão de teste -->
+                <button class="btn-testar-notif" onclick="testarNotificacao()">
+                    Testar notificação agora 🧪
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             NAVEGAÇÃO INTERNA
+        ============================================================ -->
+        <nav id="menu-navegacao" class="navegacao no-display">
+            <button id="nav-btn-evolucao" class="nav-item" onclick="mudarTela('tela-evolucao')">📊 Evolução</button>
+            <button id="nav-btn-home" class="nav-item ativo" onclick="mudarTela('tela-home')">💧 Home</button>
+            <button id="nav-btn-perfil" class="nav-item" onclick="mudarTela('tela-perfil')">🙍 Perfil</button>
+        </nav>
+
+    </main>
+
+    <script src="script/script.js"></script>
+</body>
+</html>
